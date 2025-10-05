@@ -1,0 +1,122 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WILD FLOWER - Pollen Alert</title>
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: sticky; top: 0;
+      background: linear-gradient(90deg, #6ab04c, #badc58);
+      padding: 1rem 0; text-align: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    nav ul { list-style: none; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+    nav ul li a { color: white; text-decoration: none; font-weight: 600; font-size: 18px; }
+    nav ul li a:hover { background: #f6e58d; color: #2f3e2f; padding: 6px 10px; border-radius: 6px; }
+
+    section {
+      min-height: 100vh;
+      padding: 3rem 2rem;
+      text-align: center;
+      transition: 0.4s;
+    }
+
+    h1 { font-size: 3.5rem; color: #2f3e2f; margin-bottom: 1rem; }
+    h2 { font-size: 2.5rem; color: #2f3e2f; margin-bottom: 1rem; }
+
+    #allergy { background: #fef5e7; color: #2f3e2f; }
+
+    /* 3D Image */
+    .allergy-image {
+      width: 600px; max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+      animation: float3D 4s ease-in-out infinite alternate;
+      transition: transform 0.3s ease;
+      margin: 2rem auto;
+      display: block;
+    }
+    .allergy-image:hover { transform: rotateY(10deg) rotateX(5deg) scale(1.05); }
+    @keyframes float3D {
+      from { transform: rotateY(-3deg) translateY(5px); }
+      to { transform: rotateY(3deg) translateY(-5px); }
+    }
+
+    /* Accordion (collapsible sections) */
+    .accordion {
+      max-width: 800px;
+      margin: 2rem auto;
+      text-align: left;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .accordion-item {
+      border-bottom: 2px solid #f5d090;
+      background: #fff9ec;
+    }
+
+    .accordion-header {
+      background: #f7c56c;
+      color: #2f3e2f;
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    .accordion-header:hover {
+      background: #f5b971;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      background: #fffdf7;
+      padding: 0 1.5rem;
+    }
+
+    .accordion-content.open {
+      max-height: 1000px;
+      padding: 1.5rem;
+    }
+
+    .accordion-content ul {
+      list-style: none;
+      padding-left: 1rem;
+    }
+    .accordion-content li {
+      margin: 0.6rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+    .accordion-content li::before {
+      content: "🌼";
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    footer {
+      background: #2f3e2f;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+  </style>
+</head>
